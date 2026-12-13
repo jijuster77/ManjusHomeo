@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Manjusha Shamlet's Homoeopathic Clinic · Mananthavady</title>
+  <title>Dr. Manjusha's Homoeopathic Specialty Care · Mananthavady</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root {
@@ -350,7 +350,7 @@
     <div class="brand">
       <div class="logo-badge" aria-hidden="true">MS</div>
       <div>
-        <h1>Dr. Manjusha Shamlet's Homoeopathic Clinic <span id="roleLabel" class="small"></span></h1>
+        <h1>Dr. Manjusha's Homoeopathic Specialty Care <span id="roleLabel" class="small"></span></h1>
         <div class="sub">Opposite State Bank of India, Mananthavady, Wayanad · Evening OP: 3:00 PM – 9:00 PM</div>
       </div>
     </div>
@@ -744,7 +744,7 @@
 <!-- CALL CLINIC MODAL -->
 <dialog id="callModal">
   <h3>Contact Clinic</h3>
-  <p><strong>Dr. Manjusha Shamlet's Homoeopathic Clinic</strong><br />Opposite State Bank of India, Mananthavady, Wayanad, Kerala</p>
+  <p><strong>Dr. Manjusha's Homoeopathic Specialty Care</strong><br />Opposite State Bank of India, Mananthavady, Wayanad, Kerala</p>
   <p>Phone / WhatsApp: <strong>+91 96569 39319</strong></p>
   <div class="actions">
     <a class="btn" href="tel:+919656939319" style="text-decoration:none;">Call +91 96569 39319</a>
@@ -1409,7 +1409,7 @@ $("bDate").addEventListener("change", refreshSlotConflictHint);
 $("bSlot").addEventListener("change", refreshSlotConflictHint);
 
 function whatsappMessage(r) {
-  return `*Evening OP Appointment Request - Dr. Manjusha Shamlet's Clinic*
+  return `*Evening OP Appointment Request - Dr. Manjusha's Homoeopathic Specialty Care*
 
 Patient ID: ${r.id}
 Name: ${r.name}
@@ -1626,10 +1626,10 @@ function buildSlip(r) {
   }
   x.fillStyle = "#ffffff";
   x.font = "bold 40px " + SERIF;
-  x.fillText("Dr. Manjusha Shamlet", tx, 105);
+  x.fillText("Dr. Manjusha's Homoeopathic", tx, 105);
   x.fillStyle = "#cfe2d8";
   x.font = "24px " + SANS;
-  x.fillText("Homoeopathic Clinic · Mananthavady", tx, 145);
+  x.fillText("Specialty Care · Mananthavady", tx, 145);
   x.fillStyle = "#f5cf8d";
   x.font = "bold 21px " + SANS;
   x.fillText("EVENING OP · 3:00 PM – 9:00 PM", tx, 182);
@@ -1703,7 +1703,7 @@ function buildSlip(r) {
   x.textAlign = "center";
   x.fillStyle = "#ffffff";
   x.font = "bold 26px " + SERIF;
-  x.fillText("Dr. Manjusha Shamlet's Homoeopathic Clinic", W / 2, footY + 52);
+  x.fillText("Dr. Manjusha's Homoeopathic Specialty Care", W / 2, footY + 52);
   x.fillStyle = "#cfe2d8";
   x.font = "21px " + SANS;
   x.fillText("Opposite to State Bank Of India, Mananthavady, Wayanad, Kerala", W / 2, footY + 90);
@@ -1988,7 +1988,7 @@ function printRecord(id) {
   w.document.write(`
  <!DOCTYPE html><html><head><meta charset="UTF-8"><title>Patient Record</title>
  <style>body{font:14px Arial;padding:30px;color:#1d2e26}h2{font-family:Georgia}table{width:100%;border-collapse:collapse}td{border:1px solid #d8e3dc;padding:10px}td:first-child{font-weight:bold;width:30%}</style>
- </head><body><h2>Dr. Manjusha Shamlet · Homoeopathic Clinic</h2>
+ </head><body><h2>Dr. Manjusha's Homoeopathic Specialty Care</h2>
  <p>Patient Record · Confidential</p>
  <table>${fields.map(f => `<tr><td>${escapeHTML(f[0])}</td><td>${escapeHTML(f[1] || "")}</td></tr>`).join("")}</table>
  </body></html>`);
