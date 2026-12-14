@@ -546,6 +546,27 @@ a.pill:hover{background:rgba(255,255,255,0.26);transform:translateY(-1px)}
 .docprofile.hero .photostage .docphoto{border:3px solid #ebc180;box-shadow:0 0 0 6px rgba(235,193,128,0.20),0 0 60px rgba(235,193,128,0.38),0 18px 36px rgba(0,0,0,0.45)}
 @media(prefers-reduced-motion:reduce){.photostage::before,.docprofile.hero::after{animation:none}}
 @media(max-width:680px){.docprofile.hero{padding:30px 14px 24px}.photostage::before{inset:-22px}}
+
+/* ===== v3: light blue + green embossed backdrop ===== */
+.docprofile.hero{
+ border:2px solid rgba(255,255,255,0.95);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,0.9),inset 0 -4px 10px rgba(30,120,125,0.14),0 14px 34px rgba(40,110,120,0.22);
+ background:
+  radial-gradient(circle at 50% 38%,rgba(255,255,255,0.85),transparent 46%),
+  url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2760%27%20height%3D%27103.92%27%20viewBox%3D%270%200%2060%20103.92%27%3E%3Cg%20transform%3D%27translate%281.6%201.6%29%27%20fill%3D%27none%27%20stroke%3D%27rgba%2824%2C100%2C112%2C0.34%29%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%270%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2751.96%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27103.92%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%27103.92%27%20r%3D%2730%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28-1.4%20-1.4%29%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.95%29%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%270%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2751.96%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27103.92%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%27103.92%27%20r%3D%2730%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%280%200%29%27%20fill%3D%27none%27%20stroke%3D%27rgba%28196%2C230%2C232%2C0.55%29%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%270%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2751.96%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27103.92%27%20r%3D%2730%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%27103.92%27%20r%3D%2730%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/60px 103.92px,
+  url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%3Cg%20transform%3D%27translate%281.6%201.6%29%27%20fill%3D%27none%27%20stroke%3D%27rgba%2824%2C100%2C112%2C0.34%29%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M30%2012v20M20%2022h20%27%2F%3E%3Cpath%20d%3D%27M8%2098h18l5-10%208%2020%206-14%204%204h20%27%2F%3E%3Cpath%20d%3D%27M88%2080c-8-7-14-11-14-17a7%207%200%200%201%2014-2%207%207%200%200%201%2014%202c0%206-6%2010-14%2017z%27%2F%3E%3Cpath%20d%3D%27M92%2022c0-9%206-14%2014-14%200%209-6%2014-14%2014z%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28-1.4%20-1.4%29%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.95%29%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M30%2012v20M20%2022h20%27%2F%3E%3Cpath%20d%3D%27M8%2098h18l5-10%208%2020%206-14%204%204h20%27%2F%3E%3Cpath%20d%3D%27M88%2080c-8-7-14-11-14-17a7%207%200%200%201%2014-2%207%207%200%200%201%2014%202c0%206-6%2010-14%2017z%27%2F%3E%3Cpath%20d%3D%27M92%2022c0-9%206-14%2014-14%200%209-6%2014-14%2014z%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%280%200%29%27%20fill%3D%27none%27%20stroke%3D%27rgba%28196%2C230%2C232%2C0.55%29%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M30%2012v20M20%2022h20%27%2F%3E%3Cpath%20d%3D%27M8%2098h18l5-10%208%2020%206-14%204%204h20%27%2F%3E%3Cpath%20d%3D%27M88%2080c-8-7-14-11-14-17a7%207%200%200%201%2014-2%207%207%200%200%201%2014%202c0%206-6%2010-14%2017z%27%2F%3E%3Cpath%20d%3D%27M92%2022c0-9%206-14%2014-14%200%209-6%2014-14%2014z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 20px 20px/190px 190px,
+  radial-gradient(circle at 10% 16%,rgba(120,190,240,0.50),transparent 42%),
+  radial-gradient(circle at 90% 84%,rgba(105,205,160,0.50),transparent 44%),
+  linear-gradient(160deg,#d6ecfb 0%,#cdeee6 55%,#e2f6ee 100%)}
+.docprofile.hero::after{display:none}
+.docprofile.hero h3{color:var(--ink);text-shadow:0 0 10px #fff,0 0 4px #fff,0 1px 0 #fff}
+.docprofile.hero .muted{color:#2f4d45;font-weight:600;text-shadow:0 0 8px #fff,0 0 3px #fff}
+.docprofile.hero>.ecg{filter:none;opacity:.9}
+.ecg path{stroke:#2f9a92;stroke-opacity:.55;stroke-width:3}
+.photostage::before{inset:-40px;filter:none;opacity:1;animation:none;
+ background:radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.55) 38%,transparent 70%)}
+.docprofile.hero .photostage .docphoto{border:4px solid #fff;
+ box-shadow:0 0 0 4px rgba(47,154,146,0.40),0 0 0 10px rgba(255,255,255,0.65),0 20px 38px rgba(20,80,95,0.32)}
 </style>
 </head>
 <body>
@@ -596,6 +617,7 @@ a.pill:hover{background:rgba(255,255,255,0.26);transform:translateY(-1px)}
       <span class="tag" role="button" tabindex="0" data-area="Urology & Urinary Care">Urology & Urinary Care</span>
       <span class="tag" role="button" tabindex="0" data-area="Gastroenterology & Digestion">Gastroenterology & Digestion</span>
       <span class="tag" role="button" tabindex="0" data-area="Orthopaedics & Joint Care">Orthopaedics & Joint Care</span>
+       <span class="tag" role="button" tabindex="0" data-area="Sexual Health & Wellness">Sexual Health & Wellness</span>
      </div>
     </div>
     <div class="actions">
