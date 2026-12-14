@@ -734,6 +734,12 @@ a.pill:hover{background:rgba(255,255,255,0.26);transform:translateY(-1px)}
      <textarea id="i4" maxlength="300"></textarea>
      <div class="actions"><button type="button" class="btn light" id="sexHide">Hide this section / ഈ ഭാഗം മറയ്ക്കുക</button></div>
     </section>
+    <section class="sexpanel areapanel hidden" id="areaPanel" aria-labelledby="areaTitle">
+     <h3 id="areaTitle"></h3>
+     <div class="notice" id="areaNote"></div>
+     <div id="areaQs"></div>
+     <p class="notice warm hidden" id="areaWarn"></p>
+    </section>
     <div class="notice warm">Evening OP slot preferences are subject to clinic confirmation. Please do not use this form for medical emergencies.</div>
     <div class="notice hidden" id="privBox">
      <strong>Your privacy matters / നിങ്ങളുടെ സ്വകാര്യത പ്രധാനമാണ്</strong><br>
@@ -968,7 +974,7 @@ Phone: ${r.phone}
 Consultation: ${r.type}
 Preferred Date: ${r.date}
 Evening OP Slot: ${r.slot}
-Area / Symptoms: ${r.symptoms}${privateExtra(r)}
+Area / Symptoms: ${r.symptoms}${privateExtra(r)}${areaExtra(r)}
 
 Please confirm the appointment.`;
 }
@@ -989,6 +995,30 @@ function setShareLinks(r){
 }
 
 $("bDate").min=today();
+/* ---------- generic optional questions for each care area ---------- */
+const AREA_QS={"Women's Health & PCOD": {"q": [["How long have you had this concern, and what are the main symptoms?", "ഈ ബുദ്ധിമുട്ട് എത്ര കാലമായി ഉണ്ട്? പ്രധാന ലക്ഷണങ്ങൾ എന്തെല്ലാമാണ്?", "Symptoms & duration"], ["Are your periods regular? Please mention your cycle length, any pain, and whether the flow is heavy or scanty.", "നിങ്ങളുടെ ആർത്തവം ക്രമമാണോ? ആർത്തവചക്രത്തിന്റെ ദൈർഘ്യം, വേദന, അമിതമായോ കുറവായോ രക്തസ്രാവം ഉണ്ടോ എന്നിവ പറയുക.", "Periods"], ["Do you have thyroid problems, diabetes or weight changes? Have you had any scans or hormone tests, or are you taking any medicines?", "തൈറോയ്ഡ്, പ്രമേഹം, ശരീരഭാരത്തിലെ മാറ്റം തുടങ്ങിയ മറ്റ് ബുദ്ധിമുട്ടുകൾ ഉണ്ടോ? സ്കാനിംഗ്, ഹോർമോൺ പരിശോധന പോലുള്ളവ ചെയ്തിട്ടുണ്ടോ? ഏതെങ്കിലും മരുന്ന് കഴിക്കുന്നുണ്ടോ?", "Conditions / tests / medicines"], ["Are you pregnant, planning a pregnancy, or breastfeeding?", "നിങ്ങൾ ഗർഭിണിയാണോ, ഗർഭധാരണത്തിന് ശ്രമിക്കുകയാണോ, അല്ലെങ്കിൽ മുലയൂട്ടുന്നുണ്ടോ?", "Pregnancy status"]]}, "Respiratory Care": {"q": [["What are the main symptoms (cough, breathlessness, wheezing, chest tightness) and for how long?", "പ്രധാന ലക്ഷണങ്ങൾ എന്തെല്ലാമാണ് (ചുമ, ശ്വാസം മുട്ടൽ, വലിവ്, നെഞ്ചിൽ മുറുക്കം)? എത്ര കാലമായി?", "Symptoms & duration"], ["When are the symptoms worse (night, morning, cold air, dust, weather change, exertion)?", "ഏത് സമയത്തോ സാഹചര്യത്തിലോ ബുദ്ധിമുട്ട് കൂടുന്നു (രാത്രി, രാവിലെ, തണുപ്പ്, പൊടി, കാലാവസ്ഥ മാറ്റം, അധ്വാനം)?", "Triggers"], ["Is there a history of asthma, allergy or TB? Do you smoke, or are you exposed to smoke or dust?", "ആസ്ത്മ, അലർജി, ക്ഷയം എന്നിവയുടെ ചരിത്രമുണ്ടോ? പുകവലി, പുകയോ പൊടിയോ ഏൽക്കുന്ന സാഹചര്യം ഉണ്ടോ?", "History / exposure"], ["Which medicines or inhalers do you use now? Have you had a chest X-ray or breathing test?", "ഇൻഹേലർ ഉൾപ്പെടെ ഇപ്പോൾ ഉപയോഗിക്കുന്ന മരുന്നുകൾ ഏതെല്ലാം? എക്സ്-റേ, ശ്വാസകോശ പരിശോധന പോലുള്ളവ ചെയ്തിട്ടുണ്ടോ?", "Medicines / tests"]], "warn": ["If you have severe breathlessness or chest pain, please go to the nearest hospital immediately.", "കടുത്ത ശ്വാസംമുട്ടലോ നെഞ്ചുവേദനയോ ഉണ്ടെങ്കിൽ ഉടൻ അടുത്തുള്ള ആശുപത്രിയിൽ പോകുക."]}, "Pediatric Care": {"q": [["What is your child's main concern, and for how long has it been there?", "കുട്ടിയുടെ പ്രധാന ബുദ്ധിമുട്ട് എന്താണ്? എത്ര കാലമായി?", "Main concern & duration"], ["How are your child's appetite, sleep, activity and mood?", "വിശപ്പ്, ഉറക്കം, കളിയും പ്രവർത്തനക്ഷമതയും, സ്വഭാവം എന്നിവ എങ്ങനെയാണ്?", "Appetite / sleep / activity"], ["Does your child often get colds, fever, cough, tonsillitis or tummy aches?", "ഇടയ്ക്കിടെ വരുന്ന ജലദോഷം, പനി, ചുമ, ടോൺസിലൈറ്റിസ്, വയറുവേദന തുടങ്ങിയവ ഉണ്ടോ?", "Recurring illnesses"], ["Any allergies, past illnesses or current medicines? Are vaccinations up to date?", "അലർജി, മുമ്പത്തെ രോഗങ്ങൾ, ഇപ്പോൾ കഴിക്കുന്ന മരുന്നുകൾ ഉണ്ടോ? വാക്സിനുകൾ കൃത്യമായി എടുത്തിട്ടുണ്ടോ?", "Allergies / medicines / vaccines"]], "warn": ["If your child has a very high fever, difficulty breathing, repeated vomiting or unusual drowsiness, please seek emergency care.", "കുട്ടിക്ക് കടുത്ത പനി, ശ്വാസതടസ്സം, തുടർച്ചയായ ഛർദ്ദി, അസാധാരണമായ മയക്കം എന്നിവയുണ്ടെങ്കിൽ ഉടൻ അടിയന്തര ചികിത്സ തേടുക."]}, "Lifestyle Disorders": {"q": [["Which condition(s) do you have (diabetes, blood pressure, thyroid, cholesterol, weight), and since when?", "ഏത് അവസ്ഥയാണ് (പ്രമേഹം, രക്തസമ്മർദ്ദം, തൈറോയ്ഡ്, കൊളസ്ട്രോൾ, അമിതഭാരം)? എത്ര കാലമായി?", "Conditions & duration"], ["Do you have recent readings or reports (blood sugar, BP, TSH, lipid profile)?", "അടുത്തിടെയുള്ള റിപ്പോർട്ടുകൾ/റീഡിംഗുകൾ ഉണ്ടോ (രക്തത്തിലെ പഞ്ചസാര, ബിപി, TSH, ലിപിഡ് പ്രൊഫൈൽ)?", "Recent readings"], ["Which medicines are you taking now? Please do not stop them unless your doctor advises it.", "ഇപ്പോൾ കഴിക്കുന്ന മരുന്നുകൾ ഏതെല്ലാം? ഡോക്ടർ നിർദേശിക്കാതെ അവ നിർത്തരുത്.", "Current medicines"], ["How are your diet, exercise, sleep, stress and work routine?", "നിങ്ങളുടെ ഭക്ഷണക്രമം, വ്യായാമം, ഉറക്കം, മാനസിക സമ്മർദ്ദം, ജോലിയുടെ രീതി എന്നിവ എങ്ങനെയാണ്?", "Diet / exercise / sleep / stress"]]}, "Constitutional Treatment": {"q": [["What would you like to improve in your overall health?", "നിങ്ങളുടെ ആരോഗ്യത്തിൽ ഏതൊക്കെ കാര്യങ്ങളിലാണ് മെച്ചപ്പെടൽ ആഗ്രഹിക്കുന്നത്?", "Health goals"], ["How would you describe your nature (calm, anxious, irritable, shy and so on)?", "നിങ്ങളുടെ സ്വഭാവം എങ്ങനെ വിവരിക്കും (ശാന്തം, ഉത്കണ്ഠ, ദേഷ്യം, നാണം തുടങ്ങിയവ)?", "Temperament"], ["What are your food likes and dislikes, thirst and sleep like? Do you usually feel warm or chilly?", "ഭക്ഷണത്തിലെ ഇഷ്ടാനിഷ്ടങ്ങൾ, ദാഹം, ഉറക്കം എന്നിവ എങ്ങനെയാണ്? സാധാരണയായി ചൂട് കൂടുതലായി അനുഭവപ്പെടുമോ തണുപ്പാണോ?", "Food / thirst / sleep / warm-chilly"], ["Please mention any major past illnesses, family health history and any treatment you are on now.", "മുമ്പ് വന്ന വലിയ രോഗങ്ങൾ, കുടുംബത്തിലെ രോഗചരിത്രം, ഇപ്പോൾ നടക്കുന്ന ചികിത്സ എന്നിവ പറയുക.", "Past & family history"]]}, "ENT & Allergy Care": {"q": [["What are the main symptoms (blocked nose, sneezing, ear pain, sore throat, sinus headache, hearing trouble) and for how long?", "പ്രധാന ലക്ഷണങ്ങൾ എന്തെല്ലാമാണ് (മൂക്കടപ്പ്, തുമ്മൽ, ചെവിവേദന, തൊണ്ടവേദന, സൈനസ് തലവേദന, കേൾവി പ്രശ്നം)? എത്ര കാലമായി?", "Symptoms & duration"], ["Do dust, cold, weather change or certain foods make it worse?", "പൊടി, തണുപ്പ്, കാലാവസ്ഥ മാറ്റം, ചില ഭക്ഷണങ്ങൾ എന്നിവ ബുദ്ധിമുട്ട് കൂട്ടാറുണ്ടോ?", "Triggers"], ["How often does it happen? Any recent infection or antibiotic use?", "എത്ര തവണ ഇത് വരാറുണ്ട്? അടുത്തിടെ അണുബാധയോ ആന്റിബയോട്ടിക് ഉപയോഗമോ ഉണ്ടായിട്ടുണ്ടോ?", "Frequency / infections"], ["Any past surgery or tests (X-ray, hearing test, allergy test), and current medicines?", "മുമ്പത്തെ ശസ്ത്രക്രിയകൾ, പരിശോധനകൾ (എക്സ്-റേ, ഓഡിയോമെട്രി, അലർജി ടെസ്റ്റ്), ഇപ്പോഴത്തെ മരുന്നുകൾ എന്നിവ പറയുക.", "Past tests / medicines"]]}, "Dermatology & Skin Care": {"q": [["Where on the body is the problem, and since when?", "ശരീരത്തിൽ ഏത് ഭാഗത്താണ് പ്രശ്നം? എത്ര കാലമായി?", "Site & duration"], ["Is there itching, burning, discharge or spreading? How does the skin look (dry, red, scaly, patchy)?", "ചൊറിച്ചിൽ, നീറ്റൽ, നീര്, പടരൽ എന്നിവ ഉണ്ടോ? ചർമ്മം എങ്ങനെ കാണപ്പെടുന്നു (വരണ്ടത്, ചുവന്നത്, പൊലിയുന്നത്, പാടുകൾ)?", "Appearance / symptoms"], ["Do soaps, cosmetics, sweat, sun, foods or stress make it worse? Any family history of skin problems?", "സോപ്പ്, സൗന്ദര്യവർധക വസ്തുക്കൾ, വിയർപ്പ്, വെയിൽ, ഭക്ഷണം, മാനസിക സമ്മർദ്ദം എന്നിവ ബുദ്ധിമുട്ട് കൂട്ടാറുണ്ടോ? കുടുംബത്തിൽ ചർമ്മരോഗ ചരിത്രമുണ്ടോ?", "Triggers / family history"], ["Which creams or medicines have you used so far (including steroid creams), and what was the effect?", "ഇതുവരെ ഉപയോഗിച്ച ക്രീമുകളും മരുന്നുകളും (സ്റ്റിറോയ്ഡ് ക്രീം ഉൾപ്പെടെ) ഏതെല്ലാം? അവയുടെ ഫലം എന്തായിരുന്നു?", "Treatments tried"]]}, "Urology & Urinary Care": {"q": [["What are the main symptoms (burning, frequent urination, pain, stones, weak flow) and for how long?", "പ്രധാന ലക്ഷണങ്ങൾ എന്തെല്ലാമാണ് (മൂത്രത്തിൽ നീറ്റൽ, കൂടെക്കൂടെ മൂത്രമൊഴിക്കൽ, വേദന, കല്ല്, തടസ്സം)? എത്ര കാലമായി?", "Symptoms & duration"], ["Do you have fever, blood in the urine, or back or side pain?", "പനി, മൂത്രത്തിൽ രക്തം, നടുവേദന/വശങ്ങളിലെ വേദന എന്നിവ ഉണ്ടോ?", "Fever / blood / pain"], ["Have you had urine tests, an ultrasound or creatinine tests? Any past history of stones?", "മൂത്ര പരിശോധന, അൾട്രാസൗണ്ട്, ക്രിയാറ്റിനിൻ തുടങ്ങിയ പരിശോധനകൾ ചെയ്തിട്ടുണ്ടോ? മുമ്പ് കല്ലിന്റെ പ്രശ്നം ഉണ്ടായിട്ടുണ്ടോ?", "Tests / stone history"], ["How much water do you drink daily, and what is your diet like? Do you take medicines for diabetes or BP?", "ദിവസവും എത്ര വെള്ളം കുടിക്കും? ഭക്ഷണരീതി എങ്ങനെ? പ്രമേഹം, ബിപി തുടങ്ങിയവയ്ക്ക് മരുന്ന് കഴിക്കുന്നുണ്ടോ?", "Water / diet / medicines"]], "warn": ["If you have severe pain, fever with chills, or blood in the urine, please go to a hospital urgently.", "കടുത്ത വേദന, വിറയലോടു കൂടിയ പനി, അല്ലെങ്കിൽ മൂത്രത്തിൽ രക്തം ഉണ്ടെങ്കിൽ ഉടൻ ആശുപത്രിയിൽ പോകുക."]}, "Gastroenterology & Digestion": {"q": [["What are the main symptoms (acidity, gas, pain, constipation, loose stools, bloating) and for how long?", "പ്രധാന ലക്ഷണങ്ങൾ എന്തെല്ലാമാണ് (പുളിച്ചുതികട്ടൽ, ഗ്യാസ്, വയറുവേദന, മലബന്ധം, വയറിളക്കം, വയർ വീർക്കൽ)? എത്ര കാലമായി?", "Symptoms & duration"], ["Is it related to meals or particular foods? How are your appetite and bowel habits?", "ഭക്ഷണവുമായോ ചില ആഹാരങ്ങളുമായോ ബന്ധമുണ്ടോ? വിശപ്പും മലശോധനയും എങ്ങനെയാണ്?", "Food relation / bowel habits"], ["Do you have weight loss, blood in the stool, black stools or vomiting?", "ശരീരഭാരം കുറയൽ, മലത്തിൽ രക്തം, കറുത്ത നിറത്തിലുള്ള മലം, ഛർദ്ദി എന്നിവ ഉണ്ടോ?", "Warning symptoms"], ["Have you had tests such as an endoscopy or ultrasound? Which medicines are you taking now?", "എൻഡോസ്കോപ്പി, അൾട്രാസൗണ്ട് പോലുള്ള പരിശോധനകൾ ചെയ്തിട്ടുണ്ടോ? ഇപ്പോൾ ഏതെങ്കിലും മരുന്ന് കഴിക്കുന്നുണ്ടോ?", "Tests / medicines"]], "warn": ["If you have blood in the stool, repeated vomiting or severe abdominal pain, please seek medical help immediately.", "മലത്തിൽ രക്തം, തുടർച്ചയായ ഛർദ്ദി, അല്ലെങ്കിൽ കടുത്ത വയറുവേദന ഉണ്ടെങ്കിൽ ഉടൻ വൈദ്യസഹായം തേടുക."]}, "Orthopaedics & Joint Care": {"q": [["Which joint or area is affected, since when, and was there any injury?", "ഏത് സന്ധി/ഭാഗത്താണ് പ്രശ്നം? എത്ര കാലമായി? പരിക്ക് ഉണ്ടായിരുന്നോ?", "Site / duration / injury"], ["What is the pain like (stiffness, swelling, radiating pain)? Is it worse in the morning, at night or on movement?", "വേദന എങ്ങനെയാണ് (കടുപ്പം, നീര്, പടരുന്ന വേദന)? രാവിലെയോ രാത്രിയോ ചലനത്തിലോ കൂടുതലാണോ?", "Pain pattern"], ["Do you have X-ray or MRI reports? Any past fracture or surgery?", "എക്സ്-റേ, എംആർഐ പോലുള്ള റിപ്പോർട്ടുകൾ ഉണ്ടോ? മുമ്പ് എല്ല് പൊട്ടലോ ശസ്ത്രക്രിയയോ ഉണ്ടായിട്ടുണ്ടോ?", "Reports / past surgery"], ["What medicines or treatment are you taking for the pain, and how does it affect your daily activities?", "ഇപ്പോൾ വേദനയ്ക്ക് എന്ത് മരുന്നോ ചികിത്സയോ എടുക്കുന്നു? ദൈനംദിന പ്രവർത്തനങ്ങളെ ഇത് എങ്ങനെ ബാധിക്കുന്നു?", "Current treatment / impact"]]}};
+function isAreaOn(){return !$("areaPanel").classList.contains("hidden");}
+function addMl(el,t){const m=document.createElement("span");m.className="ml";m.lang="ml";m.textContent=t;el.appendChild(m);}
+function renderArea(v){
+ const d=AREA_QS[v],p=$("areaPanel"),box=$("areaQs");
+ box.textContent="";
+ if(!d){p.classList.add("hidden");return;}
+ $("areaTitle").textContent="A few questions about "+v+" (optional)";
+ $("areaNote").textContent="These questions are optional. Short answers help the doctor prepare for your consultation.";
+ addMl($("areaNote"),"ഈ ചോദ്യങ്ങൾ ഓപ്ഷണലാണ്. ചെറിയ ഉത്തരങ്ങൾ പോലും കൺസൾട്ടേഷന് തയ്യാറെടുക്കാൻ ഡോക്ടറെ സഹായിക്കും.");
+ d.q.forEach((x,i)=>{
+  const l=document.createElement("label");l.htmlFor="aq"+i;l.appendChild(document.createTextNode((i+1)+". "+x[0]));addMl(l,(i+1)+". "+x[1]);
+  const t=document.createElement("textarea");t.id="aq"+i;t.className="aq";t.maxLength=300;t.dataset.s=x[2];
+  box.appendChild(l);box.appendChild(t);
+ });
+ const w=$("areaWarn");w.textContent="";
+ if(d.warn){w.appendChild(document.createTextNode(d.warn[0]));addMl(w,d.warn[1]);w.classList.remove("hidden");}else w.classList.add("hidden");
+ p.classList.remove("hidden");
+}
+function areaExtra(r){
+ if(!r.areaQA||!r.areaQA.length)return "";
+ return "\nDetails (optional):"+r.areaQA.map(x=>"\n- "+x[0]+": "+x[1]).join("");
+}
 /* ---------- care areas: click copies the area into the booking form ---------- */
 const SEX="Sexual Health & Wellness";
 const APP_LINK="https://tinyurl.com/5eyy7r59";
@@ -1006,7 +1036,7 @@ function resetPrivate(){
 }
 function chooseArea(v,scroll){
  $("bSymptoms").value=v;
- if(v===SEX)setPrivate(true);else resetPrivate();
+ if(v===SEX){setPrivate(true);renderArea(null);}else{resetPrivate();renderArea(v);}
  if(scroll)$("bSymptoms").scrollIntoView({behavior:"smooth",block:"center"});
  setTimeout(()=>{try{$("bSymptoms").focus({preventScroll:true});}catch(e){}},scroll?450:0);
  showToast(v===SEX?"Area of Care selected.":"Selected: "+v);
@@ -1033,7 +1063,8 @@ function privateExtra(r){
 }
 /* what is kept on the phone: never the private details */
 function storable(r){
- return r.private?Object.assign({},r,{symptoms:"Homoeopathic Speciality Care",concerns:[],intake:[]}):r;
+ const c=Object.assign({},r);delete c.areaQA;
+ return r.private?Object.assign(c,{symptoms:"Homoeopathic Speciality Care",concerns:[],intake:[]}):c;
 }
 
 
@@ -1050,6 +1081,9 @@ $("bookingForm").addEventListener("submit",e=>{
   r.concerns=[...document.querySelectorAll(".concern.on")].map(c=>c.dataset.c);
   r.intake=["i1","i2","i3","i4"].map(id=>$(id).value.trim());
  }
+ if(!r.private&&isAreaOn()){
+  r.areaQA=[...document.querySelectorAll("#areaQs .aq")].map(t=>[t.dataset.s,t.value.trim()]).filter(x=>x[1]);
+ }
  lastBooking=r;
  showSlip(r);
  $("confirmationToken").textContent=r.id;
@@ -1058,6 +1092,7 @@ $("bookingForm").addEventListener("submit",e=>{
  $("confirmation").scrollIntoView({behavior:"smooth",block:"center"});
  e.target.reset();
  resetPrivate();
+ renderArea(null);
  $("bDate").min=today();
  setShareLinks(r);
  try{localStorage.setItem("mh_last_booking_v1",JSON.stringify(storable(r)));}catch(err){}
