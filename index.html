@@ -474,7 +474,7 @@ img,video{height:auto}
 
 <div class="installbar hidden" id="installBar">
  <div class="installcard">
-  <div><strong>📲 Install our app</strong><span class="muted small">One tap – opens like a normal app from your home screen.</span></div>
+  <div><strong>📲 Install our app</strong><span class="muted small">One tap – opens like a normal app from your home screen.</span><span class="muted small" style="display:block;margin-top:4px">App link: <a href="https://tinyurl.com/5eyy7r59" target="_blank" rel="noopener noreferrer">tinyurl.com/5eyy7r59</a></span></div>
   <button class="btn" id="installBtn" type="button">Install App</button>
   <p class="notice warm hidden" id="installHelp"></p>
  </div>
@@ -881,7 +881,7 @@ window.addEventListener("appinstalled",()=>{
  showToast("App installed. Find it on your home screen.");
 });
 
-if(!isStandalone()&&isMobile) showInstallBar();
+if(!isStandalone()) showInstallBar();
 
 $("installBtn").addEventListener("click",async()=>{
  if(deferredInstall){
