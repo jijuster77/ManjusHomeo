@@ -1,22 +1,15 @@
-M&H CLINIC - PATIENT BOOKING APP (installable web app)
+DR. MANJUSHA'S HOMOEOPATHIC SPECIALITY CARE - ONE APP FOR EVERYONE
 
-FILES (keep all together in one folder)
+FILES (upload all 6 to GitHub Pages / Netlify, keep them together)
   index.html, manifest.webmanifest, sw.js, icon-180.png, icon-192.png, icon-512.png
 
-STEP 1 - PUT IT ONLINE (free, 2 minutes)
-  Option A (easiest): go to https://app.netlify.com/drop and drag this whole folder onto the page.
-  Option B: upload the files to a GitHub repository and turn on GitHub Pages.
-  You get a secure https:// link. Share that link with patients (WhatsApp, SMS, QR code).
+HOW IT WORKS
+  Patients: open the link -> booking page (no login) -> Book Appointment ->
+            tap the green "Send Booking via WhatsApp" button. They can also
+            download a booking slip photo, install the app, and share it.
+  Staff:    open the same link -> tap "Staff Login" (top of the page).
+            First time on a device: create the Doctor and Reception passwords.
+            Records are encrypted and stay ONLY in that device's browser.
 
-STEP 2 - PATIENTS INSTALL IT (the page shows an "Install App" button)
-  Android (Chrome): open the link > menu (3 dots) > "Install app" / "Add to Home screen".
-  iPhone (Safari):  open the link > Share button > "Add to Home Screen".
-  It then opens full-screen like a normal app, with the clinic logo as its icon.
-
-HOW BOOKINGS REACH THE CLINIC
-  The patient fills the form; the request opens in WhatsApp addressed to +91 96569 39319.
-  The patient also gets a downloadable booking slip photo (PNG).
-  Nothing is stored on any server.
-
-TO UPDATE LATER
-  Replace the files on the same host. Installed apps refresh the next time they are opened online.
+UPDATING GITHUB
+  Replace index.html (and the other files) in the repository: Add file -> Upload files -> Commit changes.

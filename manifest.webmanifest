@@ -1,7 +1,7 @@
 {
- "name": "Dr. Manjusha Shamlet's Clinic – Book Appointment",
- "short_name": "M&H Clinic",
- "description": "Book an Evening OP appointment with Dr. Manjusha Shamlet, Mananthavady.",
+ "name": "Dr. Manjusha's Homoeopathic Speciality Care",
+ "short_name": "M&H Care",
+ "description": "Book an Evening OP appointment with Dr. Manjusha Shamlet, Homoeopathic Physician, Mananthavady, Wayanad.",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
